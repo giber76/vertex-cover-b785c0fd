@@ -110,6 +110,7 @@ def solve_comp(adj, comp, sz):
                     uncolored ^= b
                     avail &= pa[v]
         ca = cadj
+        bits = BITS
         while cnt:
             cnt -= 1
             e = buf[base + cnt]
@@ -121,7 +122,7 @@ def solve_comp(adj, comp, sz):
                 expand(depth + 1, newP)
             elif depth + 1 > best:
                 best = depth + 1
-            P &= ~BITS[v]
+            P &= ~bits[v]
 
     expand(0, full)
     return sz - best
